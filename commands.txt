@@ -1,0 +1,11 @@
+ADD Pencil lead_hardness=2 color=RED price=15.5 phone=+79001234567
+ADD Pen type=GEL diameter=0.5 price=20.0 phone=+79007654321
+ADD Paper density=80 width=210 height=297 price=5.0 phone=+79001111111
+ADD Pen type=BALL diameter=1.0 price=10.0 phone=+79008888888
+PRINT
+REM price > 12
+PRINT
+REM type == шариковая
+PRINT
+REM price > 0
+PRINT
