@@ -117,9 +117,16 @@ class CommandProcessor:
                 return False
             item_val = attrs[attr]
 
-            if isinstance(item_val, (int, float)):
-                try: val_cast = type(item_val)(val)
-                except ValueError: return False
+            if hasattr(item_val, 'value'):
+                item_val_cmp = item_val.value
+            else:
+                item_val_cmp = item_val
+
+            if isinstance(item_val_cmp, (int, float)):
+                try: 
+                    val_cast = type(item_val_cmp)(val)
+                except ValueError: 
+                    return False
             else:
                 val_cast = str(val)
                 
