@@ -37,7 +37,7 @@ class Pencil(Stationery):
         return attrs
 
     def __str__(self):
-        return f"Pencil(lead_hardness={self.lead_hardness}, color={self.color.value}, price={self.price}, phone={self.owner_phone})"
+        return f"{self.__class__.__name__}(lead_hardness={self.lead_hardness}, color={self.color.value}, price={self.price}, phone={self.owner_phone})"
 
 class Pen(Stationery):
     def __init__(self, pen_type, nib_diameter, price, owner_phone):
@@ -51,7 +51,7 @@ class Pen(Stationery):
         return attrs
 
     def __str__(self):
-        return f"Pen(type={self.pen_type.value}, diameter={self.nib_diameter}, price={self.price}, phone={self.owner_phone})"
+        return f"{self.__class__.__name__}(type={self.pen_type.value}, diameter={self.nib_diameter}, price={self.price}, phone={self.owner_phone})"
 
 class Paper(Stationery):
     def __init__(self, density, width, height, price, owner_phone):
@@ -66,7 +66,7 @@ class Paper(Stationery):
         return attrs
 
     def __str__(self):
-        return f"Paper(density={self.density}, width={self.width}, height={self.height}, price={self.price}, phone={self.owner_phone})"
+        return f"{self.__class__.__name__}(density={self.density}, width={self.width}, height={self.height}, price={self.price}, phone={self.owner_phone})"
 
 class StationeryContainer:
     def __init__(self):
