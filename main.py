@@ -95,11 +95,27 @@ class CommandProcessor:
         params = {k: v for k, v in (part.split('=') for part in parts[2:])}
         
         if obj_type == 'Pencil':
-            return Pencil(params['lead_hardness'], params['color'], params['price'], params['phone'])
+            return Pencil(
+                params.get('lead_hardness', 0), 
+                params.get('color', 'RED'), 
+                params.get('price', 0.0), 
+                params.get('phone', '0000000000')
+            )
         elif obj_type == 'Pen':
-            return Pen(params['type'], params['diameter'], params['price'], params['phone'])
+            return Pen(
+                params.get('type', 'BALL'), 
+                params.get('diameter', 0.5), 
+                params.get('price', 0.0), 
+                params.get('phone', '0000000000')
+            )
         elif obj_type == 'Paper':
-            return Paper(params['density'], params['width'], params['height'], params['price'], params['phone'])
+            return Paper(
+                params.get('density', 80), 
+                params.get('width', 210), 
+                params.get('height', 297), 
+                params.get('price', 0.0), 
+                params.get('phone', '0000000000')
+            )
         else:
             raise ValueError(f"Неизвестный тип объекта: {obj_type}")
 
